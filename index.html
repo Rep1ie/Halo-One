@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HALO One — 3D на Three.js</title>
+<meta name="description" content="HALO One — премиальные умные часы в настоящем 3D: вращение мышью, взрыв-схема по скроллу." />
+<link rel="stylesheet" href="css/style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./js/lib/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<div class="progress"><span id="progressBar"></span></div>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#">HALO</a>
+    <nav class="nav__links"><a href="#design">Дизайн</a><a href="#specs">Характеристики</a></nav>
+    <a href="#buy" class="btn btn--sm">Купить</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero__in">
+    <p class="eyebrow">Настоящее 3D · Three.js / WebGL</p>
+    <h1 class="hero__title">HALO One</h1>
+    <p class="hero__tag">Поверните. Разберите. Влюбитесь.</p>
+    <div class="scrollhint" id="scrollHint"><span></span>Перетащите мышью · прокрутите для разборки</div>
+  </div>
+</section>
+
+<section class="showcase" id="showcase">
+  <div class="stage" id="stage">
+    <div class="spotlight"></div>
+    <canvas id="gl"></canvas>
+    <div class="loader" id="loader">Загрузка 3D <span>0%</span></div>
+    <div class="glerror" id="glError"><div>Ваш браузер не поддерживает WebGL или модель не загрузилась.<br>Откройте сайт в современном браузере.</div></div>
+
+    <div class="caption" data-cap="0"><h2>Настоящее 3D</h2><p>Перетащите, чтобы повернуть часы.</p></div>
+    <div class="caption" data-cap="1"><h2>Взрыв-схема</h2><p>Каждая деталь — отдельно.</p></div>
+    <div class="caption" data-cap="2"><h2>Идеальная сборка</h2><p>Титан, стекло, датчики.</p></div>
+    <div class="caption" data-cap="3"><h2 id="colorName">Jet Black</h2><p>Выберите отделку.</p></div>
+
+    <div class="swatches" id="swatches">
+      <i style="background:#1a1a1d"></i><i style="background:#d6d9de"></i><i style="background:#e6c49f"></i><i style="background:#1f6dff"></i>
+    </div>
+
+    <div class="labels" id="labels">
+      <div class="lbl lbl--l" style="top:26%"><b>Дисплей</b><span>LTPO OLED · 2000 нит</span></div>
+      <div class="lbl lbl--l" style="top:46%"><b>Датчики</b><span>Пульс · SpO₂ · ЭКГ</span></div>
+      <div class="lbl lbl--l" style="top:66%"><b>Корпус</b><span>Титан Grade 5</span></div>
+      <div class="lbl lbl--r" style="top:26%"><b>Digital Crown</b><span>Тактильный отклик</span></div>
+      <div class="lbl lbl--r" style="top:46%"><b>Ремешок</b><span>Фторэластомер</span></div>
+      <div class="lbl lbl--r" style="top:66%"><b>Аккумулятор</b><span>Беспроводная · 36 ч</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="design">
+  <div class="wrap">
+    <div class="story__grid">
+      <div class="story__card reveal"><span class="num">01</span><h3>Титан Grade 5</h3><p>Цельный корпус — лёгкий, прочный, гипоаллергенный.</p></div>
+      <div class="story__card reveal"><span class="num">02</span><h3>OLED 2000 нит</h3><p>LTPO-дисплей Always-On без потери заряда.</p></div>
+      <div class="story__card reveal"><span class="num">03</span><h3>Сенсоры здоровья</h3><p>Пульс, SpO₂, температура и сон — точность медкласса.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="specs" id="specs">
+  <div class="wrap">
+    <h2 class="specs__title reveal">Характеристики</h2>
+    <div class="specs__grid">
+      <div class="spec reveal"><b>49 г</b><span>вес с ремешком</span></div>
+      <div class="spec reveal"><b>36 ч</b><span>автономность</span></div>
+      <div class="spec reveal"><b>100 м</b><span>водозащита</span></div>
+      <div class="spec reveal"><b>2000 нит</b><span>яркость</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="buy" id="buy">
+  <div class="wrap buy__in reveal">
+    <h2>HALO One</h2>
+    <p class="buy__price">от 39 990 ₽</p>
+    <p class="buy__sub">Бесплатная доставка и гравировка в подарок.</p>
+    <a href="#" class="btn btn--lg">Купить HALO One</a>
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap">© 2026 HALO · настоящее 3D на Three.js · демо-лендинг для портфолио</div></footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
